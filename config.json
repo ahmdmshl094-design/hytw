@@ -4,7 +4,7 @@
     "autoCreateDB": true,
     "iconUnsend": {
         "status": true,
-        "icon": ""
+        "icon": "💓"
     },
     "notiGroup": false,
     "NOTIFICATION": true,
@@ -12,12 +12,12 @@
     "allowInbox": true,
     "commandDisabled": [],
     "eventDisabled": [],
-    "BOTNAME": "",
-    "AMDIN_NAME": "",
-    "FACEBOOK_ADMIN": "",
-    "PREFIX": ".",
+    "BOTNAME": "هياتو",
+    "AMDIN_NAME": "انجالاتي",
+    "FACEBOOK_ADMIN": "61579001370029",
+    "PREFIX": "/",
     "ADMINBOT": [
-        "61571422601081"
+        "61579001370029"
     ],
     "NDH": [
         ""
@@ -88,14 +88,10 @@
     "adminOnly": false,
     "اوامر": {
         "autoUnsend": true,
-        "delayUnsend": 20
+        "delayUnsend": 300
     },
     "بنك": {
         "APIKEY": "chinhdz"
-    },
-    "هلب": {
-        "autoUnsend": true,
-        "delayUnsend": 300
     },
     "تاريخ": {
         "cooldownTime": 200000000

@@ -1,9 +1,9 @@
 module.exports.config = {
   name: "antibd",
   eventType: ["log:user-nickname"],
-  version: "0.0.1",//beta
+  version: "0.0.1", // beta
   credits: "ProCoderCyrus",
-  description: "Chống đổi biệt danh của Bot"
+  description: "منع تغيير كنية البوت"
 };
 
 module.exports.run = async function({ api, event, Users, Threads }) {
@@ -15,6 +15,6 @@ module.exports.run = async function({ api, event, Users, Threads }) {
     if (logMessageData.participant_id == botID && author != botID && !ADMINBOT.includes(author) && logMessageData.nickname != nickname) {
         api.changeNickname(nickname, threadID, botID)
         var info = await Users.getData(author);
-       return api.sendMessage({ body: `${info.name} - 𝐁𝐚̣𝐧 𝐊𝐡𝐨̂𝐧𝐠 𝐂𝐨́ 𝐐𝐮𝐲𝐞̂̀𝐧!!!`}, threadID);
+       return api.sendMessage({ body: `${info.name} - أنت لا تملك الصلاحية!`}, threadID);
     }  
 }

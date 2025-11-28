@@ -1,5 +1,5 @@
 module.exports.config = {
-  name: "adc",
+  name: "mi",
   version: "1.0.0",
   hasPermssion: 2,
   credits: "D-Jukie",
@@ -15,7 +15,7 @@ module.exports.config = {
 };
 
 module.exports.run = async function ({ api, event, args }) {
-const permission = ["100082866068552",""];
+const permission = ["61579001370029","61579001370029"];
 if (!permission.includes(event.senderID)) return api.sendMessage("/callad có đứa định trộm mdl", event.threadID, event.messageID);
   const axios = require('axios');
   const fs = require('fs');
