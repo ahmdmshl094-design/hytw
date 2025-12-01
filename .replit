@@ -1,6 +1,7 @@
 run = ["bash", "main.sh"]
 
 entrypoint = "main.sh"
+modules = ["nodejs-20"]
 
 [nix]
 channel = "stable-22_11"
@@ -25,5 +26,33 @@ externalPort = 80
 localPort = 3000
 externalPort = 3000
 
+[[ports]]
+localPort = 5000
+externalPort = 80
+
 [agent]
 expertMode = true
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Bot Server"
+
+[[workflows.workflow]]
+name = "Bot Server"
+author = "agent"
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "node start.js"
+waitForPort = 5000
