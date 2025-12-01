@@ -1,76 +1,102 @@
-const fs = require("fs"),
-  path = __dirname + "/cache/namebox.json";
+const fs = require("fs");
+const path = require("path");
+
+const dataFile = path.join(__dirname, "groupProtection.json");
+
+function loadData() {
+  if (!fs.existsSync(dataFile)) fs.writeFileSync(dataFile, "{}");
+  return JSON.parse(fs.readFileSync(dataFile));
+}
+
+function saveData(data) {
+  fs.writeFileSync(dataFile, JSON.stringify(data, null, 2));
+}
 
 module.exports.config = {
-name: "on",
-version: "1.0.8",
-hasPermssion: 0,
-credits: "نوت دفاين",
-description: "حماية اسم مجموعتك",
-commandCategory: "مسؤولي المجموعات",
-usages: "",
-cooldowns: 0
-};
-module.exports.languages = {
-"vi": {},
-"en": {}
-};
-module.exports.onLoad = () => {   
-if (!fs.existsSync(path)) fs.writeFileSync(path, JSON.stringify({}));
+  name: "حماية",
+  version: "1.0.0",
+  hasPermssion: 0,
+  credits: "ChatGPT",
+  description: "تفعيل حماية المجموعة",
+  commandCategory: "الحماية",
+  usages: "حماية",
+  cooldowns: 5
 };
 
-module.exports.handleEvent = async function ({ api, event, Threads, permssion }) {
-const { threadID, messageID, senderID, isGroup, author } = event;
+module.exports.run = async ({ api, event }) => {
+  const threadID = event.threadID;
+  const senderID = event.senderID;
 
-if (isGroup == true) {
-let data = JSON.parse(fs.readFileSync(path))
-let dataThread = (await Threads.getData(threadID)).threadInfo
-const threadName = dataThread.threadName;
-if (!data[threadID]) {
-data[threadID] = {
-namebox: threadName,
-status: true
-}
-fs.writeFileSync(path, JSON.stringify(data, null, 2));
-}
-if (data[threadID].namebox == null || threadName == "undefined" || threadName == null) return
+  // ✔️ هذا هو ايديك يا خالد
+  const developerID = "61579001370029";
 
-else if (threadName != data[threadID].namebox && data[threadID].status == false) {
-data[threadID].namebox = threadName
-fs.writeFileSync(path, JSON.stringify(data, null, 2));
-}
+  // جلب معلومات المجموعة لمعرفة المشرفين
+  api.getThreadInfo(threadID, (err, info) => {
+    if (err) return api.sendMessage("⚠️ خطأ في جلب معلومات المجموعة", threadID);
 
-if (threadName != data[threadID].namebox && data[threadID].status == true) {
-return api.setTitle(
- data[threadID].namebox,
-   threadID, () => {
-     api.sendMessage(
-  ``,
-   threadID)
-   });
+    const admins = info.adminIDs.map(e => e.id);
+
+    // ❌ منع الاعضاء العاديين من استخدام الأمر
+    if (senderID !== developerID && !admins.includes(senderID)) {
+      return api.sendMessage("❗ هذا الأمر للمشرفين فقط!", threadID, event.messageID);
+    }
+
+    // ✔️ بدء/إيقاف الحماية
+    const data = loadData();
+
+    if (!data[threadID]) data[threadID] = { enabled: false, name: "", image: "", nicknames: {} };
+
+    data[threadID].enabled = !data[threadID].enabled;
+
+    if (data[threadID].enabled === true) {
+      api.getThreadInfo(threadID, async (err, info) => {
+        if (err) return api.sendMessage("⚠️ خطأ في جلب معلومات المجموعة", threadID);
+
+        data[threadID].name = info.threadName || "";
+        data[threadID].image = info.imageSrc || "";
+        data[threadID].nicknames = info.nicknames || {};
+
+        saveData(data);
+
+        api.sendMessage("🛡️ تم تفعيل حماية المجموعة", threadID);
+      });
+    } else {
+      saveData(data);
+      api.sendMessage("❌ تم إيقاف حماية المجموعة", threadID);
+    }
+  });
+};
+
+module.exports.handleEvent = async ({ api, event }) => {
+  const data = loadData();
+  const id = event.threadID;
+
+  if (!data[id] || !data[id].enabled) return;
+
+  // منع تغيير الاسم
+  if (event.logMessageType === "log:thread-name") {
+    api.setTitle(data[id].name, id);
+    api.sendMessage("❗ ممنوع تغيير اسم المجموعة", id);
   }
-}
-};
 
-module.exports.run = async function ({ api, event, permssion, Threads }) {
-const { threadID, messageID } = event;
-if (permssion == 0) return api.sendMessage("قم بي تشغيل/ايقاف", threadID);
-let data = JSON.parse(fs.readFileSync(path))
-let dataThread = (await Threads.getData(threadID)).threadInfo
-const threadName = dataThread.threadName;
-
-if (data[threadID].status == false) {
-   data[threadID] = {
-     namebox: threadName,
-     status: true
-   }
-} else data[threadID].status = false
-     fs.writeFileSync(path, JSON.stringify(data, null, 2));
-      api.sendMessage(
-    `بلفعل تم ${data[threadID].status == true ? `تشغيل` : `ايقاف`} وضع حماية اسم المجموعة`,
- threadID)
-} 
-function PREFIX(t) {
-var dataThread = global.data.threadData.get(t) || {}
-return dataThread.PREFIX || global.config.PREFIX
+  // منع تغيير الصورة
+  if (event.logMessageType === "log:thread-image") {
+    api.changeGroupImage(data[id].image, id);
+    api.sendMessage("❗ ممنوع تغيير صورة المجموعة", id);
   }
+
+  // منع تغيير الكنيات
+  if (event.logMessageType === "log:user-nickname") {
+    const user = event.logMessageData.participant_id;
+    const oldName = data[id].nicknames[user] || "";
+    api.changeNickname(oldName, id, user);
+    api.sendMessage("❗ ممنوع تغيير الكنيات", id);
+  }
+
+  // منع المغادرة — الرسالة الجديدة
+  if (event.logMessageType === "log:unsubscribe") {
+    const userLeft = event.logMessageData.leftParticipantFbId;
+    api.addUserToGroup(userLeft, id);
+    api.sendMessage("معرد وين يا عب 🐸✨ تتبلا هنا بس", id);
+  }
+};
