@@ -88,5 +88,5 @@ var lon = ` ${tle}`;
 return api.sendMessage(lon, event.threadID, event.messageID);
 }
 const prefix = (threadSetting.hasOwnProperty("PREFIX")) ? threadSetting.PREFIX : global.config.PREFIX;
-return api.sendMessage(`⚔️ ${command.config.name} ⚔️\n${command.config.description}\n\n❯ Cách sử dụng: ${prefix}${command.config.name} ${(command.config.usages) ? command.config.usages : ""}\n❯ Thuộc nhóm: ${command.config.commandCategory}\n❯ Thời gian chờ: ${command.config.cooldowns} giây(s)\n❯ Quyền hạn: ${((command.config.hasPermssion == 0) ? "Người dùng" : (command.config.hasPermssion == 1) ? "Quản trị viên" : "Người vận hành bot" )}\n❯ Prefix: ${prefix}\n\n» Module code by ${command.config.credits} «`, threadID, messageID);
+return api.sendMessage(`⚔️ ${command.config.name} ⚔️\n${command.config.description}\n\n❯ طريقة الاستخدام: ${prefix}${command.config.name} ${(command.config.usages) ? command.config.usages : ""}\n❯ التصنيف: ${command.config.commandCategory}\n❯ وقت الانتظار: ${command.config.cooldowns} ثانية\n❯ الصلاحية: ${((command.config.hasPermssion == 0) ? "مستخدم" : (command.config.hasPermssion == 1) ? "مشرف" : "مالك البوت" )}\n❯ البادئة: ${prefix}\n\n» بواسطة ${command.config.credits} «`, threadID, messageID);
 };
