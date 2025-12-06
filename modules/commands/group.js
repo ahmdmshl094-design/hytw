@@ -14,30 +14,56 @@ module.exports.config = {
 
 module.exports.languages = {
   "vi": {
-    "reason": "Lý do",
-    "at": "vào lúc",
-    "allCommand": "toàn bộ lệnh",
-    "commandList": "những lệnh",
-    "banSuccess": "[ Ban Thread ] Đã xử lý thành công yêu cầu cấm nhóm có ID %1",
-    "unbanSuccess": "[ Unban Thread ] Đã xử lý thành công yêu cầu gỡ cấm nhóm có ID %1",
-    "banCommandSuccess": "[ banCommand Thread ] Đã xử lý thành công yêu cầu cấm lệnh đối với nhóm có ID %1",
-    "unbanCommandSuccess": "[ UnbanCommand Thread ] Đã xử lý thành công yêu cầu gỡ cấm %1 đối với nhóm có ID %2",
-    "errorReponse": "%1 Không thể hoàn tất công việc bạn yêu cầu đối với nhóm có ID %2",
-    "IDNotFound": "%1 ID bạn nhập không tồn tại trong cơ sở dữ liệu",
-    "existBan": "[ Ban Thread ] ID %1 đã bị ban từ trước %2 %3",
-    "notExistBan": "[ Unban Thread ] ID bạn nhập chưa từng bị cấm sử dụng bot",
-    "missingCommandInput": "%1 Phần command cần cấm không được để trống!",
-    "notExistBanCommand": "[ UnbanCommand Thread ] Hiện tại ID nhóm bạn nhập chưa từng bị cấm sử dụng lệnh",
+    "reason": "السبب ",
+    "at": "في",
+    "allCommand": "جميع الأوامر",
+    "commandList": "الأوامر",
+    "banSuccess": "[ حظر مجموعة ] تم حظر المجموعة بمعرف %1",
+    "unbanSuccess": "[ إلغاء حظر ] تم إلغاء الحظر عن المجموعة , المعرف : %1",
+    "banCommandSuccess": "[ حظر أمر ] تم حظر الأمر عن المجموعة , معرف المجموعة : %1",
+    "unbanCommandSuccess": "[ إلغاء حظر أمر ] تم إلغاء حظر %1 من المجموعة بمعرف %2",
+    "errorReponse": "%1 لا يمكن تنفيذ طلبك للمجموعة بمعرف %2",
+    "IDNotFound": "%1 المعرف المدخل غير موجود في قاعدة البيانات",
+    "existBan": "[ حظر مجموعة ] المجموعة %1 تم حظرها من قبل %2 %3",
+    "notExistBan": "هذه المجموعة غير محظورة",
+    "missingCommandInput": "%1 يجب عليك إدخال الأمر الذي تريد حظره!",
+    "notExistBanCommand": "[ إلغاء حظر أمر ] هذه المجموعة ليست محظورة من قبل",
 
-    "returnBan": "[ Ban Thread ] Hiện tại bạn đang yêu cầu cấm nhóm:\n- ID nhóm cần cấm: %1%2\n\n❮ Reaction tin nhắn này để xác thực ❯",
-    "returnUnban": "[ Unban Thread ] Hiện tại bạn đang yêu cầu gỡ cấm nhóm:\n- ID nhóm cần gỡ cấm: %1\n\n❮ Reaction tin nhắn này để xác thực ❯",
-    "returnBanCommand": "[ banCommand Thread ] Hiện tại bạn đang yêu cầu cấm sử dụng lệnh đối với nhóm:\n - ID nhóm cần cấm: %1\n- Các lệnh cần cấm: %2\n\n❮ Reaction tin nhắn này để xác thực ❯",
-    "returnUnbanCommand": "[ UnbanCommand Thread ] Hiện tại bạn đang yêu cầu gỡ cấm sử dụng lệnh đối với nhóm:\n - ID nhóm cần gỡ cấm lệnh: %1\n- Các lệnh cần gỡ cấm: %2\n\n❮ Reaction tin nhắn này để xác thực ❯",
+    "returnBan": "[ حظر مجموعة ] أنت تطلب حظر المجموعة:\n- معرف المجموعة: %1%2\n\n❮ تفاعل على هذه الرسالة للتأكيد ❯",
+    "returnUnban": "[ إلغاء حظر ] أنت تطلب إلغاء الحظر عن المجموعة:\n- معرف المجموعة: %1\n\n❮ تفاعل على هذه الرسالة للتأكيد ❯",
+    "returnBanCommand": "[ حظر أمر ] أنت تطلب حظر أمر عن المجموعة:\n- معرف المجموعة: %1\n- الأمر: %2\n\n❮ تفاعل على هذه الرسالة للتأكيد ❯",
+    "returnUnbanCommand": "[ إلغاء حظر أمر ] أنت تطلب إلغاء حظر الأمر عن المجموعة:\n- معرف المجموعة: %1\n- الأمر: %2\n\n❮ تفاعل على هذه الرسالة للتأكيد ❯",
 
-    "returnResult": "Đây là kết quả phù hợp: \n",
-    "returnNull": "Không tìm thấy kết quả dựa vào tìm kiếm của bạn!",
-    "returnList": "[ Thread List ]\nHiện tại đang có %1 nhóm bị ban, dưới đây là %2 nhóm\n\n%3",
-    "returnInfo": "[ Info Thread ] Đây là một sô thông tin về nhóm bạn cần tìm:\n- ID của nhóm: %1n- Có bị ban?: %2 %3 %4\n- Bị ban lệnh?: %5"
+    "returnResult": "هذه هي النتيجة: \n",
+    "returnNull": "لا توجد نتائج لبحثك!",
+    "returnList": "[ قائمة المجموعات ]\nيوجد %1 مجموعة محظورة، هنا %2\n\n%3",
+    "returnInfo": "[ معلومات المجموعة ] هذه بعض المعلومات عن المجموعة:\n- معرف المجموعة: %1\n- محظورة؟: %2 %3 %4\n- أوامر محظورة؟: %5"
+  },
+  "ar": {
+    "reason": "السبب ",
+    "at": "في",
+    "allCommand": "جميع الأوامر",
+    "commandList": "الأوامر",
+    "banSuccess": "[ حظر مجموعة ] تم حظر المجموعة بمعرف %1",
+    "unbanSuccess": "[ إلغاء حظر ] تم إلغاء الحظر عن المجموعة , المعرف : %1",
+    "banCommandSuccess": "[ حظر أمر ] تم حظر الأمر عن المجموعة , معرف المجموعة : %1",
+    "unbanCommandSuccess": "[ إلغاء حظر أمر ] تم إلغاء حظر %1 من المجموعة بمعرف %2",
+    "errorReponse": "%1 لا يمكن تنفيذ طلبك للمجموعة بمعرف %2",
+    "IDNotFound": "%1 المعرف المدخل غير موجود في قاعدة البيانات",
+    "existBan": "[ حظر مجموعة ] المجموعة %1 تم حظرها من قبل %2 %3",
+    "notExistBan": "هذه المجموعة غير محظورة",
+    "missingCommandInput": "%1 يجب عليك إدخال الأمر الذي تريد حظره!",
+    "notExistBanCommand": "[ إلغاء حظر أمر ] هذه المجموعة ليست محظورة من قبل",
+
+    "returnBan": "[ حظر مجموعة ] أنت تطلب حظر المجموعة:\n- معرف المجموعة: %1%2\n\n❮ تفاعل على هذه الرسالة للتأكيد ❯",
+    "returnUnban": "[ إلغاء حظر ] أنت تطلب إلغاء الحظر عن المجموعة:\n- معرف المجموعة: %1\n\n❮ تفاعل على هذه الرسالة للتأكيد ❯",
+    "returnBanCommand": "[ حظر أمر ] أنت تطلب حظر أمر عن المجموعة:\n- معرف المجموعة: %1\n- الأمر: %2\n\n❮ تفاعل على هذه الرسالة للتأكيد ❯",
+    "returnUnbanCommand": "[ إلغاء حظر أمر ] أنت تطلب إلغاء حظر الأمر عن المجموعة:\n- معرف المجموعة: %1\n- الأمر: %2\n\n❮ تفاعل على هذه الرسالة للتأكيد ❯",
+
+    "returnResult": "هذه هي النتيجة: \n",
+    "returnNull": "لا توجد نتائج لبحثك!",
+    "returnList": "[ قائمة المجموعات ]\nيوجد %1 مجموعة محظورة، هنا %2\n\n%3",
+    "returnInfo": "[ معلومات المجموعة ] هذه بعض المعلومات عن المجموعة:\n- معرف المجموعة: %1\n- محظورة؟: %2 %3 %4\n- أوامر محظورة؟: %5"
   },
   "en": {
     "reason": "السبب ",
@@ -106,7 +132,7 @@ module.exports.handleReaction = async ({ event, api, Threads, handleReaction, ge
     }
 
     case "banCommand": {
-      try {	
+      try {     
         let data = (await Threads.getData(targetID)).data || {};
         data.commandBanned = [...data.commandBanned || [], ...commandNeedBan];
         await Threads.setData(targetID, { data });

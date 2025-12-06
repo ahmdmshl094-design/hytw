@@ -10,8 +10,9 @@ module.exports.config = {
 };
 
 module.exports.languages = {
-"vi": {"on": "Bật","off": "Tắt","successText": "gửi tin nhắn chào mừng khi có thành viên mới tham gia nhóm chat của bạn",},
-"en": {"on": "تم تفعيل","off": "تم ايقاف","successText": "رسالة الترحيب عند انضمام عضو جديد",}
+"vi": {"on": "Bật","off": "Tắt","successText": "gửi tin nhắn chào mừng khi có thành viên mới tham gia nhóm chat của bạn",},
+"en": {"on": "Enabled","off": "Disabled","successText": "welcome message when a new member joins the group",},
+"ar": {"on": "تم تفعيل","off": "تم ايقاف","successText": "رسالة الترحيب عند انضمام عضو جديد",}
 }
 
 module.exports.run = async function ({ api, event, Threads, getText }) {

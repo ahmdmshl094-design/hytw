@@ -1,0 +1,104 @@
+# ملف اللغة العربية للبوت
+# إذا أردت النزول لسطر جديد، استخدم \n
+# بعد التغيير، يجب إعادة تشغيل البوت ليتم تطبيق التغييرات
+# ضع # في بداية أي سطر لا تريد تشغيله
+
+# mirai.js
+
+mirai.errorFormat=الوحدة غير صالحة!
+mirai.nameExist=اسم الوحدة مكرر مع وحدة أخرى بنفس الاسم!
+mirai.notFoundLanguage=الوحدة %1 لا تدعم لغتك
+mirai.notFoundPackage=لم يتم العثور على الحزمة %1 للوحدة %2، جاري التثبيت...
+mirai.cantInstallPackage=لا يمكن تثبيت الحزمة %1 للوحدة %2، الخطأ: %3
+mirai.loadedPackage=تم تحميل جميع الحزم للوحدة %1 بنجاح
+mirai.loadedConfig=تم تحميل الإعدادات للوحدة %1 بنجاح
+mirai.cantLoadConfig=لا يمكن تحميل إعدادات الوحدة %1، الخطأ: %2
+mirai.cantOnload=لا يمكن تشغيل إعداد الوحدة %1، الخطأ: %1
+mirai.successLoadModule=تم تحميل الوحدة %1 بنجاح
+mirai.failLoadModule=فشل تحميل الوحدة %1، الخطأ: %2
+mirai.finishLoadModule=تم تحميل %1 وحدة أوامر و %2 وحدة أحداث بنجاح
+mirai.foundPathAppstate=تم العثور على ملف appstate
+mirai.notFoundPathAppstate=لم يتم العثور على ملف appstate
+mirai.checkListGban=جاري فحص قائمة الحظر العام...
+mirai.banDevice=جهازك محظور من المشروع، تواصل مع الدعم للحصول على مفتاح إلغاء الحظر!
+mirai.keyNotSameFormat=البيانات المدخلة يجب أن تكون رقماً مكوناً من 6 أرقام!
+mirai.codeInputExpired=الرمز المدخل غير صحيح أو منتهي الصلاحية!
+mirai.unbanDeviceSuccess=تم إلغاء حظر جهازك، أعد التشغيل للمتابعة
+mirai.userBanned=تم حظرك في %1 بسبب: %2. تواصل مع الدعم لمزيد من التفاصيل!
+mirai.finishCheckListGban=تم الانتهاء من فحص قائمة الحظر العام
+mirai.handleListenError=حدث خطأ غير متوقع في handleListener، الخطأ: %1
+mirai.warningSourceCode=تم اكتشاف تغيير في بنية الكود، توقف فوراً!
+mirai.refreshListen=تم تحديث handleListener...
+mirai.successConnectDatabase=تم الاتصال بقاعدة البيانات بنجاح
+mirai.failConnectDatabase=فشل الاتصال بقاعدة البيانات، الخطأ: %1
+
+# includes/listen.js
+
+listen.startLoadEnvironment=جاري تهيئة متغيرات البيئة...
+listen.loadedEnvironmentThread=تم تحميل متغيرات بيئة المجموعات بنجاح
+listen.loadedEnvironmentUser=تم تحميل متغيرات بيئة المستخدمين بنجاح
+listen.successLoadEnvironment=تم تهيئة متغيرات البيئة بنجاح
+listen.failLoadEnvironment=فشل تهيئة متغيرات البيئة، الخطأ: %1
+
+# includes/controller/currencies.js
+
+currencies.needObjectOrArray=يجب أن يكون Array أو Object أو كلاهما
+currencies.needObject=يجب أن يكون Object
+currencies.needNumber=يجب أن يكون رقماً
+
+# includes/controller/threads.js
+
+threads.needObjectOrArray=يجب أن يكون Array أو Object أو كلاهما
+threads.needObject=يجب أن يكون Object
+
+# includes/controller/users.js
+
+users.needObjectOrArray=يجب أن يكون Array أو Object أو كلاهما
+users.needObject=يجب أن يكون Object
+
+# includes/handle/handleCommand.js
+
+handleCommand.userBanned=أنت محظور حالياً من استخدام البوت!\n%1\n%2
+handleCommand.threadBanned=مجموعتك محظورة حالياً من استخدام البوت!\n%1\n%2
+handleCommand.commandNotExist=الأمر غير موجود
+handleCommand.commandThreadBanned=مجموعتك محظورة من استخدام الأمر "%1"
+handleCommand.commandUserBanned=أنت محظور من استخدام الأمر "%1"
+handleCommand.threadNotAllowNSFW=مجموعتك غير مسموح لها باستخدام أوامر NSFW
+handleCommand.cantGetInfoThread=لا يمكن الحصول على معلومات المجموعة، الخطأ: %1
+handleCommand.permssionNotEnough=ليس لديك صلاحية كافية لاستخدام الأمر "%1"
+handleCommand.cantSetMessageReaction=حدث خطأ غير متوقع في setMessageReaction، الخطأ: %1
+handleCommand.notFoundLanguage=لم يتم العثور على لغة مدعومة للوحدة %1
+handleCommand.executeCommand=[ %1 ] الأمر المستخدم: %2 بواسطة: %3 في المجموعة: %4 | المعاملات: %5 | وقت المعالجة: %6ms
+handleCommand.commandError=حدث خطأ غير متوقع أثناء تنفيذ الأمر %1، الخطأ: %2
+
+# includes/handle/handleCommandEvent.js
+
+handleCommandEvent.moduleError=حدث خطأ غير متوقع في الأمر %1، الخطأ: %2
+
+# includes/handle/handleCreateDatabase.js
+
+handleCreateDatabase.newThread=مجموعة جديدة: %1
+handleCreateDatabase.newUser=مستخدم جديد: %1
+
+# includes/handle/handleEvent.js
+
+handleEvent.executeEvent=[ %1 ] تم تنفيذ الحدث: %2 في المجموعة: %3 | وقت المعالجة: %4ms
+handleEvent.eventError=حدث خطأ غير متوقع أثناء تنفيذ الحدث %1، الخطأ: %12
+
+# includes/handle/handleReaction.js
+
+handleReaction.missingValue=بيانات ناقصة لتنفيذ الرد على إجابتك
+handleReaction.executeError=حدث خطأ غير متوقع أثناء الرد على سؤالك، الخطأ: %1
+
+# includes/handle/handleReply.js
+
+handleReply.missingValue=بيانات ناقصة لتنفيذ الرد على إجابتك
+handleReply.executeError=حدث خطأ غير متوقع أثناء الرد على سؤالك، الخطأ: %1
+
+# includes/handle/handleSchedule.js
+
+handleSchedule.exectuteError=حدث خطأ غير متوقع أثناء الجدولة في الوحدة %1، الخطأ: %2
+
+# utils/index.js
+
+utils.throwError=[!] الأمر المستخدم غير صحيح، استخدم %1help %2 لمعرفة طريقة الاستخدام

@@ -21,10 +21,13 @@ module.exports.config = {
 };
 module.exports.languages = {
     "vi": {
-        "cooldown": "⚡️Bạn đã làm việc rồi, quay lại sau: %1 phút %2 giây."      
+        "cooldown": "⚡️ تعال لاحقاً: %1 دقيقة و %2 ثانية."      
+    },
+    "ar": {
+        "cooldown": "⚡️ تعال لاحقاً: %1 دقيقة و %2 ثانية."
     },
     "en": {
-        "cooldown": " تعال ورا: %1 دقيقة و %2 ثانية."
+        "cooldown": "⚡️ تعال لاحقاً: %1 دقيقة و %2 ثانية."
     }
 }
 module.exports.onLoad = () => {
@@ -119,7 +122,7 @@ module.exports.run = async ({
             hours = Math.floor((time / (10* 60 ))/00),
             minutes = Math.floor(time / 10),
             seconds = ((time % 30) / 00).toFixed(0); 
-        return api.sendMessage(`⚡𝑩𝒂̣𝒏 𝒗𝒖̛̀𝒂 𝒍𝒂̀𝒎 𝒄𝒂𝒗𝒆 𝒙𝒐𝒏𝒈 𝒏𝒈𝒉𝒊̉ 𝒏𝒈𝒐̛𝒊 𝒅𝒖̛𝒐̛̃𝒏𝒈 𝒔𝒖̛́𝒄 đ𝒊!`, e.threadID, e.messageID);
+        return api.sendMessage(`⚡️ لقد انتهيت للتو من العمل، خذ قسطاً من الراحة!`, e.threadID, e.messageID);
     }
     else {    
         var msg = {
