@@ -1,4 +1,3 @@
-const axios = require("axios");
 const fs = require("fs-extra");
 const path = require("path");
 
@@ -58,20 +57,18 @@ ${line}
 ${line}
 `;
 
-  const imageUrl = "https://i.ibb.co/nswLPcB4/ZIci0jj-Bl-M.jpg";
-  const imagePath = path.join(__dirname, "cache", "help_image.jpg");
+  const imagePath = path.join(process.cwd(), "attached_assets", "received_1354469396415619_1765356692054.jpeg");
 
   try {
-    await fs.ensureDir(path.join(__dirname, "cache"));
-    const response = await axios.get(imageUrl, { responseType: "arraybuffer" });
-    await fs.writeFile(imagePath, response.data);
-
-    return api.sendMessage(
-      { body: message, attachment: fs.createReadStream(imagePath) },
-      threadID,
-      () => fs.unlinkSync(imagePath),
-      messageID
-    );
+    if (fs.existsSync(imagePath)) {
+      return api.sendMessage(
+        { body: message, attachment: fs.createReadStream(imagePath) },
+        threadID,
+        messageID
+      );
+    } else {
+      return api.sendMessage(message, threadID, messageID);
+    }
   } catch (error) {
     return api.sendMessage(message, threadID, messageID);
   }
