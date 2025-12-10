@@ -29,6 +29,19 @@ module.exports.config = {
 
 module.exports.run = async function ({ api, event }) {
   const { threadID, messageID, senderID } = event;
+  
+  try {
+    const threadInfo = await api.getThreadInfo(threadID);
+    const admins = threadInfo.adminIDs.map(a => a.id);
+    const { ADMINBOT } = global.config;
+    
+    if (!admins.includes(senderID) && !ADMINBOT.includes(senderID)) {
+      return api.sendMessage("❌ هذا الأمر للمشرفين فقط!", threadID, messageID);
+    }
+  } catch (e) {
+    return api.sendMessage("⚠️ خطأ في التحقق من الصلاحيات", threadID, messageID);
+  }
+
   const data = loadData();
   
   if (!data[threadID]) {
