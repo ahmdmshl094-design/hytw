@@ -1,15 +1,18 @@
+const axios = require("axios");
+const fs = require("fs-extra");
+const path = require("path");
+
 module.exports.config = {
   name: "joinNoti",
   eventType: ["log:subscribe"],
-  version: "1.0.2",
-  credits: "Mirai Team",
-  description: "ترحيب فخم بالأعضاء الجدد مع حكمة وذكر الله"
+  version: "1.0.3",
+  credits: "Bot Developer",
+  description: "ترحيب بالأعضاء الجدد مع صورة"
 };
 
 module.exports.run = async function({ api, event, Users }) {
   const { threadID } = event;
 
-  // إذا الانضمام هو البوت نفسه
   if (event.logMessageData.addedParticipants.some(i => i.userFbId == api.getCurrentUserID())) {
     api.changeNickname(`[ ${global.config.PREFIX} ] • ${(!global.config.BOTNAME) ? "بوت هياتو" : global.config.BOTNAME}`, threadID, api.getCurrentUserID());
     return api.sendMessage(`[✅ تم الاتصال بنجاح]`, threadID);
@@ -19,10 +22,8 @@ module.exports.run = async function({ api, event, Users }) {
     const { threadName, participantIDs } = await api.getThreadInfo(threadID);
 
     for (const newMember of event.logMessageData.addedParticipants) {
-      const userInfo = await Users.getData(newMember.userFbId);
       const userName = newMember.fullName;
 
-      // حكمة عشوائية
       const wisdoms = [
         "من جد وجد ومن زرع حصد.",
         "الصبر مفتاح الفرج.",
@@ -39,13 +40,27 @@ module.exports.run = async function({ api, event, Users }) {
 
 👥 عدد أعضاء المجموعة الآن: ${participantIDs.length}
 
-🕌 تذكير: اذكر الله كثيراً وقل سبحان الله والحمد لله ولا إله إلا الله والله أكبر
+🕌 تذكير: اذكر الله كثيراً
 ────────────────────────
 🌟 استمتع معنا وكن من أساطير هياتو 🌟
 `;
 
-      // إرسال الرسالة
-      await api.sendMessage(messageBody, threadID);
+      const welcomeImage = "https://i.imgur.com/Jz2fLgT.jpg";
+      const imagePath = path.join(__dirname, "cache", "welcome_img.jpg");
+
+      try {
+        await fs.ensureDir(path.join(__dirname, "cache"));
+        const response = await axios.get(welcomeImage, { responseType: "arraybuffer" });
+        await fs.writeFile(imagePath, response.data);
+
+        await api.sendMessage(
+          { body: messageBody, attachment: fs.createReadStream(imagePath) },
+          threadID,
+          () => fs.unlink(imagePath).catch(() => {})
+        );
+      } catch (e) {
+        await api.sendMessage(messageBody, threadID);
+      }
     }
 
   } catch (e) {

@@ -1,58 +1,82 @@
+const axios = require("axios");
+const fs = require("fs-extra");
+const path = require("path");
+
 module.exports.config = {
   name: "leaveNoti",
   eventType: ["log:unsubscribe"],
-  version: "1.0.1",
-  credits: "HĐGN",
-  description: "إشعار فخم عند خروج أي عضو أو البوت مع GIF/صورة/فيديو عشوائي"
+  version: "1.0.2",
+  credits: "Bot Developer",
+  description: "إشعار عند خروج أو طرد عضو مع صورة"
 };
 
-module.exports.onLoad = function () {
-  const { existsSync, mkdirSync } = global.nodemodule["fs-extra"];
-  const { join } = global.nodemodule["path"];
-  const path = join(__dirname, "cache", "leaveGif", "randomgif");
-  if (!existsSync(path)) mkdirSync(path, { recursive: true });
-};
-
-module.exports.run = async function({ api, event, Users, Threads }) {
-  if (event.logMessageData.leftParticipantFbId == api.getCurrentUserID()) return;
-
-  const { createReadStream, readdirSync } = global.nodemodule["fs-extra"];
-  const { join } = global.nodemodule["path"];
+module.exports.run = async function({ api, event, Users }) {
   const { threadID } = event;
+  const leftID = event.logMessageData.leftParticipantFbId;
+  const authorID = event.author;
+  const botID = api.getCurrentUserID();
+
+  if (leftID == botID) return;
 
   const moment = require("moment-timezone");
-  const time = moment.tz("Asia/Ho_Chi_Minh").format("DD/MM/YYYY || HH:mm:ss");
+  const time = moment.tz("Asia/Baghdad").format("DD/MM/YYYY || HH:mm:ss");
 
-  // الحصول على معلومات العضو المغادر
-  const leftID = event.logMessageData.leftParticipantFbId;
-  const userInfo = await Users.getData(leftID);
-  const userName = userInfo.name || "عضو مجهول";
+  let userName = "عضو";
+  try {
+    const userInfo = await Users.getData(leftID);
+    userName = userInfo.name || "عضو";
+  } catch (e) {}
 
-  // جلب معلومات عدد الأعضاء المتبقين
-  const threadInfo = await api.getThreadInfo(threadID);
+  let threadInfo;
+  try {
+    threadInfo = await api.getThreadInfo(threadID);
+  } catch (e) {
+    threadInfo = { participantIDs: [] };
+  }
   const memberCount = threadInfo.participantIDs.length;
 
-  // اختيار GIF/صورة/فيديو عشوائي
-  const mediaPath = join(__dirname, "cache", "leaveGif", "randomgif");
-  const mediaFiles = readdirSync(mediaPath);
-  let attachment = null;
-  if (mediaFiles.length != 0) {
-    const randomMedia = mediaFiles[Math.floor(Math.random() * mediaFiles.length)];
-    attachment = createReadStream(join(mediaPath, randomMedia));
-  }
+  const isKicked = authorID !== leftID;
 
-  // رسالة وداع فخمة مع التعديل المطلوب
-  const messageBody = `
-✨⚔ وداع الأبطال ⚔✨
+  let messageBody;
+  let imageUrl;
+
+  if (isKicked) {
+    messageBody = `
+⚔️💥 تم الطرد 💥⚔️
 ────────────────────────
-👑 لقد غادرنا: ${userName}
+👢 تم ركل: ${userName}
 📊 عدد الأعضاء الحاليين: ${memberCount}
-🕌 تذكير: اذكر الله كثيراً
 ────────────────────────
-🌟 كنت عبداً وضيعاً يشبه القاصرات 🌟
+🦶 ركلة قوية وطار! 🦶
 🕰 التاريخ والوقت: ${time}
 `;
+    imageUrl = "https://i.imgur.com/QKeaVnT.jpg";
+  } else {
+    messageBody = `
+😢💔 وداعاً 💔😢
+────────────────────────
+👋 لقد غادرنا: ${userName}
+📊 عدد الأعضاء الحاليين: ${memberCount}
+────────────────────────
+😔 سنفتقدك... وداعاً يا صديق 😔
+🕰 التاريخ والوقت: ${time}
+`;
+    imageUrl = "https://i.imgur.com/1cR6RaY.jpg";
+  }
 
-  // إرسال الرسالة
-  return api.sendMessage({ body: messageBody, attachment }, threadID);
+  const imagePath = path.join(__dirname, "cache", "leave_img.jpg");
+
+  try {
+    await fs.ensureDir(path.join(__dirname, "cache"));
+    const response = await axios.get(imageUrl, { responseType: "arraybuffer" });
+    await fs.writeFile(imagePath, response.data);
+
+    return api.sendMessage(
+      { body: messageBody, attachment: fs.createReadStream(imagePath) },
+      threadID,
+      () => fs.unlink(imagePath).catch(() => {})
+    );
+  } catch (e) {
+    return api.sendMessage(messageBody, threadID);
+  }
 };
