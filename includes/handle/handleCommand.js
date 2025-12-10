@@ -34,9 +34,7 @@ module.exports = function ({ api, models, Users, Threads, Currencies }) {
   
         if (checker.bestMatch.rating >= 0.8) {
           command = client.commands.get(checker.bestMatch.target);
-        } else if (matchedPrefix) {
-          const closestMatch = checker.bestMatch.target;
-          api.sendMessage(`ها ${commandName} ليس امر 🤷🏻‍♀️✘\nقصدك '${closestMatch}'?`, threadID, messageID);
+        } else {
           return;
         }
       }
