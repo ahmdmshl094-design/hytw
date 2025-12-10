@@ -1,3 +1,7 @@
+const axios = require("axios");
+const fs = require("fs-extra");
+const path = require("path");
+
 module.exports.config = {
   name:"اوامر",
   version: "1.0.8",
@@ -15,10 +19,10 @@ module.exports.config = {
 
 module.exports.run = async function({ api, event, args }) {
   const { threadID, messageID } = event;
-  const commands = [...global.client.commands.values()]; // جميع الكوماندات
-  const prefix = global.config.PREFIX || "/"; // البادئة
+  const commands = [...global.client.commands.values()];
+  const prefix = global.config.PREFIX || "/";
 
-  const commandsPerPage = 10; // عدد الأوامر في كل صفحة
+  const commandsPerPage = 10;
   const page = parseInt(args[0]) || 1;
   const totalPages = Math.ceil(commands.length / commandsPerPage);
 
@@ -33,7 +37,6 @@ module.exports.run = async function({ api, event, args }) {
   const divider = "─❖─";
   const line = "──────────────────────";
 
-  // إنشاء الرسالة مع كلمة "أوامر" في المقدمة
   let message = `
 ${line}
         ◈『 ⚔ اوامر ⚔ 』◈
@@ -55,5 +58,21 @@ ${line}
 ${line}
 `;
 
-  return api.sendMessage(message, threadID, messageID);
+  const imageUrl = "https://i.ibb.co/nswLPcB4/ZIci0jj-Bl-M.jpg";
+  const imagePath = path.join(__dirname, "cache", "help_image.jpg");
+
+  try {
+    await fs.ensureDir(path.join(__dirname, "cache"));
+    const response = await axios.get(imageUrl, { responseType: "arraybuffer" });
+    await fs.writeFile(imagePath, response.data);
+
+    return api.sendMessage(
+      { body: message, attachment: fs.createReadStream(imagePath) },
+      threadID,
+      () => fs.unlinkSync(imagePath),
+      messageID
+    );
+  } catch (error) {
+    return api.sendMessage(message, threadID, messageID);
+  }
 };
