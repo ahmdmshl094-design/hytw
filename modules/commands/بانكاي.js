@@ -3,7 +3,7 @@ module.exports.config = {
   version: "1.0.0",
   hasPermssion: 1, // 1 = مشرفي المجموعة
   credits: "Mirai Team",
-  description: "طرد الشخص الذي رددت على رسالته أو منشنته بكلمة بانكاي",
+  description: "تاقي العب ولا رد عليو 𖤋 ͜ 𖤋",
   commandCategory: "إدارة",
   usages: "بانكاي + منشن/رد",
   cooldowns: 5
@@ -15,7 +15,7 @@ module.exports.run = async function({ api, event, args, Users, Threads }) {
   // تحقق إذا كنت مشرفًا أو أنت مطور/صاحب البوت
   const threadInfo = await api.getThreadInfo(threadID);
   const admins = threadInfo.adminIDs.map(item => item.id);
-  if (!admins.includes(senderID)) return api.sendMessage("❌ ليس لديك صلاحية استخدام هذا الأمر!", threadID, messageID);
+  if (!admins.includes(senderID)) return api.sendMessage("معليش يعب  ابقى ادمن بعد داك تعال 🐸💔", threadID, messageID);
 
   // تحديد الشخص المستهدف (رد أو منشن)
   let targetID = null;
@@ -30,10 +30,10 @@ module.exports.run = async function({ api, event, args, Users, Threads }) {
 
   // كلمات حارة/مزحة
   const insults = [
-    "كان عبا وضيعا. 🦧",
-    "كان فدادية حبشية",
-    "كان قاصرة اوكرانية 🦧",
-    "🦧 كان عبا"
+    " يا لطيف تجيبو خفيف  ",
+    " سلملي على مادرا",
+    " زحلق يلا نقصنا عب ",
+    " كنت عبا"
   ];
   const randomMsg = insults[Math.floor(Math.random() * insults.length)];
 

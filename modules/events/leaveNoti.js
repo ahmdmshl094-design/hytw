@@ -42,23 +42,23 @@ module.exports.run = async function({ api, event, Users }) {
 
   if (isKicked) {
     messageBody = `
-⚔️💥 تم الطرد 💥⚔️
+🐦‍⬛💥 كان عب💥🐦‍⬛
 ────────────────────────
-👢 تم ركل: ${userName}
-📊 عدد الأعضاء الحاليين: ${memberCount}
+ تم تم ${userName}
+ عدد الأعضاء الحاليين: ${memberCount}
 ────────────────────────
-🦶 ركلة قوية وطار! 🦶
+ʕ•͡-•ʔ سل على مادرا
 🕰 التاريخ والوقت: ${time}
 `;
     imageUrl = "https://i.imgur.com/QKeaVnT.jpg";
   } else {
     messageBody = `
-😢💔 وداعاً 💔😢
+🐦‍⬛💔غادر عب المجموعة 
 ────────────────────────
 👋 لقد غادرنا: ${userName}
 📊 عدد الأعضاء الحاليين: ${memberCount}
 ────────────────────────
-😔 سنفتقدك... وداعاً يا صديق 😔
+😔 كنت عبا وضيعا يشبه القاصرات 😔
 🕰 التاريخ والوقت: ${time}
 `;
     imageUrl = "https://i.imgur.com/1cR6RaY.jpg";

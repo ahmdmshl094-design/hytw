@@ -29,12 +29,16 @@ module.exports.config = {
 
 module.exports.run = async function ({ api, event }) {
   const { threadID, messageID, senderID } = event;
-  
+
+  // 🔐 إصلاح صلاحيات المشرفين + المطور
   try {
     const threadInfo = await api.getThreadInfo(threadID);
     const admins = threadInfo.adminIDs.map(a => a.id);
-    const { ADMINBOT } = global.config;
-    
+
+    const ADMINBOT = Array.isArray(global.config?.ADMINBOT)
+      ? global.config.ADMINBOT
+      : [];
+
     if (!admins.includes(senderID) && !ADMINBOT.includes(senderID)) {
       return api.sendMessage("❌ هذا الأمر للمشرفين فقط!", threadID, messageID);
     }
@@ -43,7 +47,7 @@ module.exports.run = async function ({ api, event }) {
   }
 
   const data = loadData();
-  
+
   if (!data[threadID]) {
     data[threadID] = {
       enabled: false,
@@ -58,21 +62,25 @@ module.exports.run = async function ({ api, event }) {
     saveData(data);
   }
 
-  const settings = data[threadID];
-  
-  let msg = "⚙️ إعدادات حماية المجموعة ⚙️\n";
-  msg += "━━━━━━━━━━━━━━━━━━━━━\n\n";
-  msg += `1️⃣ منع تغير الكنيات: ${settings.antiNickname ? "✅ مفعل" : "❌ معطل"}\n`;
-  msg += `2️⃣ منع المغادرة: ${settings.antiLeave ? "✅ مفعل" : "❌ معطل"}\n`;
-  msg += `3️⃣ منع تغير اسم المجموعة: ${settings.antiName ? "✅ مفعل" : "❌ معطل"}\n`;
-  msg += `4️⃣ منع تغيير صورة المجموعة: ${settings.antiImage ? "✅ مفعل" : "❌ معطل"}\n\n`;
-  msg += "━━━━━━━━━━━━━━━━━━━━━\n";
-  msg += "📝 رد برقم الإعداد لتفعيله/تعطيله";
+  const s = data[threadID];
+
+  // ✨ قائمة جميلة ومعدّلة بالكامل
+  let msg =
+`✨⚙️ **إعــدادات حــمــايــة الــمــجــمــوعــة** ⚙️✨
+━━━━━━━━━━━━━━━━━━━━━━━
+
+1️⃣ • **منع تغيير الكنيات:** ${s.antiNickname ? "🟢 مفعل" : "🔴 معطل"}
+2️⃣ • **منع المغادرة:** ${s.antiLeave ? "🟢 مفعل" : "🔴 معطل"}
+3️⃣ • **منع تغيير اسم المجموعة:** ${s.antiName ? "🟢 مفعل" : "🔴 معطل"}
+4️⃣ • **منع تغيير صورة المجموعة:** ${s.antiImage ? "🟢 مفعل" : "🔴 معطل"}
+
+━━━━━━━━━━━━━━━━━━━━━━━
+📩 *قم بالرد على الرسالة برقم الإعداد للتفعيل أو التعطيل.*`;
 
   api.sendMessage(msg, threadID, (err, info) => {
     if (!err) {
       global.client.handleReply.push({
-        name: this.config.name,
+        name: module.exports.config.name,
         author: senderID,
         messageID: info.messageID,
         type: "settings"
@@ -87,60 +95,30 @@ module.exports.handleReply = async function ({ api, event, handleReply }) {
   if (senderID !== handleReply.author) return;
 
   const choice = parseInt(body.trim());
-  
-  if (isNaN(choice) || choice < 1 || choice > 4) {
-    return api.sendMessage("❌ اختر رقم من 1 إلى 4", threadID, messageID);
+
+  if (![1, 2, 3, 4].includes(choice)) {
+    return api.sendMessage("❌ اختر رقم من 1 إلى 4 فقط.", threadID, messageID);
   }
 
   const data = loadData();
-  
-  if (!data[threadID]) {
-    data[threadID] = {
-      enabled: true,
-      name: "",
-      image: "",
-      nicknames: {},
-      antiNickname: false,
-      antiLeave: false,
-      antiName: false,
-      antiImage: false
-    };
-  }
 
-  try {
-    const info = await api.getThreadInfo(threadID);
-    data[threadID].name = info.threadName || "";
-    data[threadID].nicknames = info.nicknames || {};
-    data[threadID].enabled = true;
-  } catch (e) {}
+  if (!data[threadID]) return;
 
-  let settingName = "";
-  let settingKey = "";
+  let key = "", name = "";
 
   switch (choice) {
-    case 1:
-      settingKey = "antiNickname";
-      settingName = "منع تغير الكنيات";
-      break;
-    case 2:
-      settingKey = "antiLeave";
-      settingName = "منع المغادرة";
-      break;
-    case 3:
-      settingKey = "antiName";
-      settingName = "منع تغير اسم المجموعة";
-      break;
-    case 4:
-      settingKey = "antiImage";
-      settingName = "منع تغيير صورة المجموعة";
-      break;
+    case 1: key = "antiNickname"; name = "منع تغيير الكنيات"; break;
+    case 2: key = "antiLeave"; name = "منع المغادرة"; break;
+    case 3: key = "antiName"; name = "منع تغيير اسم المجموعة"; break;
+    case 4: key = "antiImage"; name = "منع تغيير صورة المجموعة"; break;
   }
 
-  data[threadID][settingKey] = !data[threadID][settingKey];
-  const newStatus = data[threadID][settingKey];
-  
+  data[threadID][key] = !data[threadID][key];
   saveData(data);
 
-  const statusText = newStatus ? "✅ تم تفعيل" : "❌ تم تعطيل";
-  api.sendMessage(`${statusText} ${settingName}`, threadID, messageID);
+  return api.sendMessage(
+    `${data[threadID][key] ? "✅ تم تفعيل" : "❌ تم تعطيل"} ${name}`,
+    threadID,
+    messageID
+  );
 };

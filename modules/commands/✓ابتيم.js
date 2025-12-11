@@ -1,11 +1,11 @@
 module.exports.config = {
-  name: "ابتيم",
+  name: "ابتايم",
   version: "1.0.0",
   hasPermssion: 0,
   credits: "Mustapha",
   description: "عرض معلومات السيرفر",
   commandCategory: "النظام",
-  usages: "ابتيم",
+  usages: "ابتايم",
   cooldowns: 3
 };
 
@@ -43,7 +43,7 @@ module.exports.run = async function ({ api, event }) {
 
 📉 ذاكرة متاحة: ${freeMem} MB ✅
 
-📊 استهلاك الرام: ${memUsage}% ✅
+🏦 استهلاك الرام : ${memUsage}% ✅
 
 🕰️ الوقت الحالي: ${currentTime} ✅
 `;

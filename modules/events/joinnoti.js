@@ -34,15 +34,13 @@ module.exports.run = async function({ api, event, Users }) {
       const wisdom = wisdoms[Math.floor(Math.random() * wisdoms.length)];
 
       const messageBody = `
-✨🌸 مرحباً بك يا ${userName} 🌸✨
+✨🐦‍⬛ مرحباً بك يا ${userName} 🐦‍⬛✨
 
 💡 حكمة اليوم: ${wisdom}
 
 👥 عدد أعضاء المجموعة الآن: ${participantIDs.length}
 
 🕌 تذكير: اذكر الله كثيراً
-────────────────────────
-🌟 استمتع معنا وكن من أساطير هياتو 🌟
 `;
 
       const welcomeImage = "https://i.imgur.com/Jz2fLgT.jpg";
